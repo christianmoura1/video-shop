@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Shop — vídeo de venda animado em código</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎬 Video Shop</h1>
+  <p>Cole o link do produto, a sua IA escreve o roteiro e o navegador renderiza o vídeo animado em código — sem gerador de vídeo por IA, sem servidor.</p>
+</header>
+
+<main>
+<section class="card">
+  <h2>1. Sua IA</h2>
+  <label>Provedor
+    <select id="preset">
+      <option value="openai">OpenAI</option>
+      <option value="gemini">Google Gemini (compatível OpenAI)</option>
+      <option value="openrouter">OpenRouter</option>
+      <option value="grok">Grok / xAI</option>
+      <option value="custom">Personalizado</option>
+    </select>
+  </label>
+  <label>Base URL <input id="baseUrl" type="url" spellcheck="false"></label>
+  <label>Modelo <input id="model" type="text" spellcheck="false"></label>
+  <label>Chave de API <input id="apiKey" type="password" autocomplete="off" placeholder="sk-..."></label>
+  <p class="hint">A chave fica só no <code>localStorage</code> deste navegador e só é enviada ao provedor acima. Nunca cole sua chave em sites que você não controla.</p>
+  <label class="check"><input id="useTts" type="checkbox" checked> Gerar narração com a API de voz do provedor (<code>/audio/speech</code>, quando disponível)</label>
+  <label>Modelo de voz <input id="ttsModel" type="text" value="tts-1" spellcheck="false"></label>
+  <label>Voz <input id="ttsVoice" type="text" value="alloy" spellcheck="false"></label>
+</section>
+
+<section class="card">
+  <h2>2. Produto</h2>
+  <label>Link do produto (TikTok Shop etc.) <input id="productUrl" type="url" placeholder="https://..."></label>
+  <label>Nome do produto (opcional) <input id="productName" type="text" placeholder="Ex.: Mordomo Limpador 500g"></label>
+  <label>Descrição manual — como funciona, como usa, para quem
+    <textarea id="productDesc" rows="5" placeholder="Se o link bloquear a leitura (CORS), descreva aqui: o que é, como se usa, qual problema resolve..."></textarea>
+  </label>
+  <div class="row">
+    <button id="generate" class="primary">✨ Gerar vídeo</button>
+    <button id="example">Testar com exemplo (sem IA)</button>
+  </div>
+  <p id="status" role="status"></p>
+</section>
+
+<section class="card">
+  <h2>3. Vídeo</h2>
+  <canvas id="stage" width="1080" height="1920"></canvas>
+  <div class="row">
+    <a id="download" class="button hidden" download="video-shop.webm">⬇ Baixar vídeo</a>
+  </div>
+  <p class="hint">A renderização acontece em tempo real (dura o tempo do vídeo). Não troque de aba durante a gravação.</p>
+</section>
+
+<section class="card">
+  <h2>4. Descrição + hashtags</h2>
+  <textarea id="caption" rows="7" readonly placeholder="A descrição pronta para colar aparece aqui."></textarea>
+  <div class="row"><button id="copyCaption">📋 Copiar descrição</button></div>
+  <h3>Roteiro gerado</h3>
+  <pre id="script"></pre>
+</section>
+</main>
+
+<footer>Open source (MIT) · roda 100% no seu navegador · nenhum dado passa por servidor nosso (não existe servidor).</footer>
+<script src="app.js"></script>
+</body>
+</html>
